@@ -33,6 +33,11 @@ const SITE_URL                  = process.env.SITE_URL || 'https://helper-id.com
 const CRON_SECRET               = process.env.CRON_SECRET;
 const HOUSEHOLD_SEAT_CAP        = 4;
 
+function emailLink(path, campaign) {
+  const [p, hash] = path.split('#');
+  return `${SITE_URL}${p}?utm_source=helper-id&utm_medium=email&utm_campaign=${campaign}${hash ? '#' + hash : ''}`;
+}
+
 // card-template.pdf ships with every field's font size set to 0 (Acrobat
 // auto-fit), which renders a different size per field depending on box
 // dimensions and text length. Forcing one fixed size keeps the card visually
@@ -232,7 +237,7 @@ app.post('/send-email', async (req, res) => {
                   <p style="font-size:0.85rem;color:#666;margin-bottom:8px;">
                     Want us to program the tag for you instead?
                   </p>
-                  <a href="https://helper-id.com#products"
+                  <a href="${emailLink('/#products', 'nfc-instructions')}"
                      style="background:#D0312D;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.9rem;display:inline-block;">
                     Done With You — $25
                   </a>
@@ -244,7 +249,7 @@ app.post('/send-email', async (req, res) => {
               <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
                 <p style="color:#999;font-size:0.75rem;margin:0;">
                   Helper-ID &nbsp;·&nbsp;
-                  <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a>
+                  <a href="${emailLink('/', 'nfc-instructions')}" style="color:#ccc;">helper-id.com</a>
                   &nbsp;·&nbsp; Questions? Reply to this email.
                 </p>
               </div>
@@ -286,7 +291,7 @@ app.post('/send-email', async (req, res) => {
                   <p style="font-size:0.85rem;color:#666;margin-bottom:12px;">
                     Want this on a physical NFC tag? Anyone can tap it to see your info — no app needed.
                   </p>
-                  <a href="https://helper-id.com#products"
+                  <a href="${emailLink('/#products', 'emergency-info')}"
                      style="background:#D0312D;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.9rem;display:inline-block;">
                     Get an NFC Tag →
                   </a>
@@ -296,7 +301,7 @@ app.post('/send-email', async (req, res) => {
               <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
                 <p style="color:#999;font-size:0.75rem;margin:0;">
                   Helper-ID &nbsp;·&nbsp;
-                  <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a>
+                  <a href="${emailLink('/', 'emergency-info')}" style="color:#ccc;">helper-id.com</a>
                 </p>
               </div>
 
@@ -584,7 +589,7 @@ app.post('/profile-pdf/email', async (req, res) => {
             </div>
           </div>
           <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
-            <p style="color:#999;font-size:0.75rem;margin:0;">Helper-ID &nbsp;·&nbsp; <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a></p>
+            <p style="color:#999;font-size:0.75rem;margin:0;">Helper-ID &nbsp;·&nbsp; <a href="${emailLink('/', 'profile-pdf')}" style="color:#ccc;">helper-id.com</a></p>
           </div>
         </div>`,
       attachments: [{
@@ -689,7 +694,7 @@ app.post('/email-pdf', async (req, res) => {
           <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
             <p style="color:#999;font-size:0.75rem;margin:0;">
               Helper-ID &nbsp;·&nbsp;
-              <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a>
+              <a href="${emailLink('/', 'free-pdf')}" style="color:#ccc;">helper-id.com</a>
             </p>
           </div>
         </div>
@@ -757,7 +762,7 @@ app.post('/send-blank-pdf', async (req, res) => {
             <p style="font-size:0.85rem;color:#666;line-height:1.7;margin-bottom:16px;">
               Want a pre-filled card or a tap-to-view NFC tag instead?
             </p>
-            <a href="https://helper-id.com/pdf.html"
+            <a href="${emailLink('/pdf.html', 'blank-card')}"
                style="display:inline-block;background:#D0312D;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.95rem;">
               Fill It In Online →
             </a>
@@ -765,7 +770,7 @@ app.post('/send-blank-pdf', async (req, res) => {
           <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
             <p style="color:#999;font-size:0.75rem;margin:0;">
               Helper-ID &nbsp;·&nbsp;
-              <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a>
+              <a href="${emailLink('/', 'blank-card')}" style="color:#ccc;">helper-id.com</a>
             </p>
           </div>
         </div>
@@ -1060,7 +1065,7 @@ async function sendWelcomeEmail({ email, code, pin, setupUrl, plan }) {
         <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
           <p style="color:#999;font-size:0.75rem;margin:0;">
             Helper-ID &nbsp;·&nbsp;
-            <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a>
+            <a href="${emailLink('/', 'welcome')}" style="color:#ccc;">helper-id.com</a>
             &nbsp;·&nbsp; Questions? Reply to this email.
           </p>
         </div>
@@ -1127,13 +1132,13 @@ async function sendUpgradeEmail(email) {
             Your account has been upgraded — your CODE, PIN, and profile are unchanged.
             Log in to your dashboard to add up to 4 household members.
           </p>
-          <a href="${SITE_URL}/dashboard.html"
+          <a href="${emailLink('/dashboard.html', 'family-upgrade')}"
              style="display:inline-block;background:#D0312D;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.95rem;">
             Go to My Dashboard →
           </a>
         </div>
         <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
-          <p style="color:#999;font-size:0.75rem;margin:0;">Helper-ID &nbsp;·&nbsp; <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a></p>
+          <p style="color:#999;font-size:0.75rem;margin:0;">Helper-ID &nbsp;·&nbsp; <a href="${emailLink('/', 'family-upgrade')}" style="color:#ccc;">helper-id.com</a></p>
         </div>
       </div>`,
   };
@@ -1206,14 +1211,14 @@ async function handleKitCheckout(session) {
             </a>
             <p style="color:#999;font-size:0.82rem;margin-top:24px;line-height:1.6;">
               This link expires in 7 days. If you need more time, visit
-              <a href="${SITE_URL}/resend.html" style="color:#D0312D;">${SITE_URL}/resend.html</a>
+              <a href="${emailLink('/resend.html', 'kit-form')}" style="color:#D0312D;">${SITE_URL}/resend.html</a>
               to request a new link.
             </p>
           </div>
           <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
             <p style="color:#999;font-size:0.75rem;margin:0;">
               Helper-ID &nbsp;·&nbsp;
-              <a href="${SITE_URL}" style="color:#ccc;">helper-id.com</a>
+              <a href="${emailLink('/', 'kit-form')}" style="color:#ccc;">helper-id.com</a>
             </p>
           </div>
         </div>`,
@@ -1634,7 +1639,7 @@ app.post('/request-login', async (req, res) => {
         <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
           <p style="color:#999;font-size:0.75rem;margin:0;">
             Helper-ID &nbsp;·&nbsp;
-            <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a>
+            <a href="${emailLink('/', 'login-link')}" style="color:#ccc;">helper-id.com</a>
           </p>
         </div>
       </div>
@@ -2171,7 +2176,7 @@ app.post('/admin/provision', async (req, res) => {
             <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
               <p style="color:#999;font-size:0.75rem;margin:0;">
                 Helper-ID &nbsp;·&nbsp;
-                <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a>
+                <a href="${emailLink('/', 'profile-ready')}" style="color:#ccc;">helper-id.com</a>
               </p>
             </div>
           </div>
@@ -2485,7 +2490,7 @@ app.post('/admin/update-email', requireAdmin, async (req, res) => {
           <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
             <p style="color:#999;font-size:0.75rem;margin:0;">
               Helper-ID &nbsp;·&nbsp;
-              <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a>
+              <a href="${emailLink('/', 'email-updated')}" style="color:#ccc;">helper-id.com</a>
             </p>
           </div>
         </div>`,
@@ -2569,7 +2574,7 @@ function getDripEmail(step) {
     <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
       <p style="color:#999;font-size:0.75rem;margin:0;">
         Helper-ID &nbsp;·&nbsp;
-        <a href="https://helper-id.com" style="color:#ccc;">helper-id.com</a>
+        <a href="${emailLink('/', `drip-${step}`)}" style="color:#ccc;">helper-id.com</a>
         &nbsp;·&nbsp; Questions? Reply to this email.
       </p>
       <p style="color:#666;font-size:0.7rem;margin:8px 0 0;">
@@ -2666,7 +2671,7 @@ function getDripEmail(step) {
         <p style="color:#444;line-height:1.7;margin-bottom:24px;">
           Memberships are opening soon. Get on the list and we'll email you the moment they're ready.
         </p>
-        <a href="https://helper-id.com/membership.html?utm_source=helper-id&utm_medium=email&utm_campaign=drip-3-waitlist#pricing"
+        <a href="${emailLink('/membership.html#pricing', 'drip-3-waitlist')}"
            style="display:inline-block;background:#D0312D;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.95rem;">
           Get on the Membership List →
         </a>
@@ -3034,7 +3039,7 @@ app.post('/one-time-submit', async (req, res) => {
           <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
             <p style="color:#999;font-size:0.75rem;margin:0;">
               Helper-ID &nbsp;·&nbsp;
-              <a href="${SITE_URL}" style="color:#ccc;">helper-id.com</a>
+              <a href="${emailLink('/', 'kit-delivered')}" style="color:#ccc;">helper-id.com</a>
             </p>
           </div>
         </div>`,
@@ -3132,7 +3137,7 @@ app.post('/resend-token', async (req, res) => {
           <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
             <p style="color:#999;font-size:0.75rem;margin:0;">
               Helper-ID &nbsp;·&nbsp;
-              <a href="${SITE_URL}" style="color:#ccc;">helper-id.com</a>
+              <a href="${emailLink('/', 'form-link-resend')}" style="color:#ccc;">helper-id.com</a>
             </p>
           </div>
         </div>`,
