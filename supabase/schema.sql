@@ -101,6 +101,8 @@ create table profiles (
 
   -- Medical
   blood_type         text,
+  height             text,   -- free text, e.g. 5' 6" (#106)
+  weight             text,   -- free text, e.g. 150 lb (#106)
   allergies          text,   -- rendered in red on responder card
   medications        text,
   conditions         text,

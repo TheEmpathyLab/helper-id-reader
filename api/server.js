@@ -361,7 +361,7 @@ app.post('/card-pdf', async (req, res) => {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('first_name, last_name, code, conditions, medications, ec1_name, ec1_phone, ec2_name, ec2_phone, date_of_birth, insurance_provider, insurance_id')
+    .select('first_name, last_name, code, blood_type, height, weight, allergies, conditions, medications, ec1_name, ec1_phone, ec2_name, ec2_phone, date_of_birth, insurance_provider, insurance_id')
     .eq('id', profileId)
     .maybeSingle();
 
@@ -376,23 +376,17 @@ app.post('/card-pdf', async (req, res) => {
       try { form.getTextField(fieldName).setText(value || ''); } catch (_) {}
     };
 
-    let age = '';
-    if (profile.date_of_birth) {
-      const dob   = new Date(profile.date_of_birth);
-      const today = new Date();
-      let a = today.getFullYear() - dob.getFullYear();
-      const m = today.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) a--;
-      age = String(a);
-    }
-
     set('first_name',         profile.first_name);
     set('last_name',          profile.last_name);
     set('code',               profile.code);
     set('pin',                pin || '');
+    set('blood_type',         profile.blood_type);
+    set('allergies',          profile.allergies);
+    set('height',             profile.height);
+    set('weight',             profile.weight);
     set('medical_conditions', profile.conditions);
     set('medications',        profile.medications);
-    set('age',                age);
+    set('born',               bornLine(profile.date_of_birth));
     set('contact1_name',      profile.ec1_name);
     set('contact1_phone',     profile.ec1_phone);
     set('contact2_name',      profile.ec2_name);
@@ -440,7 +434,7 @@ app.post('/card-pdf/email', async (req, res) => {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('first_name, last_name, code, conditions, medications, ec1_name, ec1_phone, ec2_name, ec2_phone, date_of_birth, insurance_provider, insurance_id')
+    .select('first_name, last_name, code, blood_type, height, weight, allergies, conditions, medications, ec1_name, ec1_phone, ec2_name, ec2_phone, date_of_birth, insurance_provider, insurance_id')
     .eq('id', profileId)
     .maybeSingle();
 
@@ -455,23 +449,17 @@ app.post('/card-pdf/email', async (req, res) => {
       try { form.getTextField(fieldName).setText(value || ''); } catch (_) {}
     };
 
-    let age = '';
-    if (profile.date_of_birth) {
-      const dob   = new Date(profile.date_of_birth);
-      const today = new Date();
-      let a = today.getFullYear() - dob.getFullYear();
-      const m = today.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) a--;
-      age = String(a);
-    }
-
     set('first_name',         profile.first_name);
     set('last_name',          profile.last_name);
     set('code',               profile.code);
     set('pin',                pin || '');
+    set('blood_type',         profile.blood_type);
+    set('allergies',          profile.allergies);
+    set('height',             profile.height);
+    set('weight',             profile.weight);
     set('medical_conditions', profile.conditions);
     set('medications',        profile.medications);
-    set('age',                age);
+    set('born',               bornLine(profile.date_of_birth));
     set('contact1_name',      profile.ec1_name);
     set('contact1_phone',     profile.ec1_phone);
     set('contact2_name',      profile.ec2_name);
@@ -537,7 +525,7 @@ app.post('/profile-pdf/email', async (req, res) => {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('first_name, last_name, blood_type, allergies, conditions, medications, primary_physician, insurance_provider, insurance_id, insurance_group, ec1_name, ec1_phone, ec1_relationship, ec2_name, ec2_phone, ec2_relationship')
+    .select('first_name, last_name, blood_type, height, weight, allergies, conditions, medications, primary_physician, insurance_provider, insurance_id, insurance_group, ec1_name, ec1_phone, ec1_relationship, ec2_name, ec2_phone, ec2_relationship')
     .eq('id', profileId)
     .maybeSingle();
 
@@ -554,7 +542,7 @@ app.post('/profile-pdf/email', async (req, res) => {
 
     set('First Name', profile.first_name);
     set('Last name',  profile.last_name);
-    set('Blood type height weight etc', profile.blood_type);
+    set('Blood type height weight etc', vitalsLine({ bt: profile.blood_type, ht: profile.height, wt: profile.weight }));
     set('Medication animal environmental etc', profile.allergies);
     set('Medical conditions', profile.conditions);
     set('Medications',        profile.medications);
@@ -644,8 +632,7 @@ app.post('/email-pdf', async (req, res) => {
     set('First Name', profile.fn);
     set('Last name',  profile.ln);
 
-    // Vitals — blood type only for now; height/weight added in future vitals pass
-    set('Blood type height weight etc', profile.bt);
+    set('Blood type height weight etc', vitalsLine(profile));
 
     // Medical
     set('Medication animal environmental etc', profile.al);
@@ -1266,7 +1253,7 @@ app.post('/lookup', lookupLimiter, async (req, res) => {
   // pin_hash and profile.id are fetched here but never returned to the client.
   const { data: profile, error } = await supabase
     .from('profiles')
-    .select('id, pin_hash, code, first_name, last_name, preferred_name, date_of_birth, headshot_url, ec1_name, ec1_relationship, ec1_phone, ec2_name, ec2_relationship, ec2_phone, blood_type, allergies, medications, conditions, primary_physician, insurance_provider, insurance_id, insurance_group, insurance_phone, advance_directives, is_minor')
+    .select('id, pin_hash, code, first_name, last_name, preferred_name, date_of_birth, headshot_url, ec1_name, ec1_relationship, ec1_phone, ec2_name, ec2_relationship, ec2_phone, blood_type, height, weight, allergies, medications, conditions, primary_physician, insurance_provider, insurance_id, insurance_group, insurance_phone, advance_directives, is_minor')
     .eq('code', normalizedCode)
     .eq('status', 'active')
     .maybeSingle();
@@ -1337,7 +1324,7 @@ app.get('/nfc/:token', lookupLimiter, async (req, res) => {
   // Active — fetch profile using same field allowlist as /lookup
   const { data: profile, error: profileErr } = await supabase
     .from('profiles')
-    .select('id, code, first_name, last_name, preferred_name, date_of_birth, headshot_url, ec1_name, ec1_relationship, ec1_phone, ec2_name, ec2_relationship, ec2_phone, blood_type, allergies, medications, conditions, primary_physician, insurance_provider, insurance_id, insurance_group, insurance_phone, advance_directives, is_minor')
+    .select('id, code, first_name, last_name, preferred_name, date_of_birth, headshot_url, ec1_name, ec1_relationship, ec1_phone, ec2_name, ec2_relationship, ec2_phone, blood_type, height, weight, allergies, medications, conditions, primary_physician, insurance_provider, insurance_id, insurance_group, insurance_phone, advance_directives, is_minor')
     .eq('id', nfcToken.profile_id)
     .eq('status', 'active')
     .maybeSingle();
@@ -1469,7 +1456,7 @@ app.post('/save-profile', async (req, res) => {
   }
 
   const allowed = [
-    'first_name', 'last_name', 'preferred_name', 'date_of_birth', 'blood_type',
+    'first_name', 'last_name', 'preferred_name', 'date_of_birth', 'blood_type', 'height', 'weight',
     'ec1_name', 'ec1_relationship', 'ec1_phone',
     'ec2_name', 'ec2_relationship', 'ec2_phone',
     'allergies', 'medications', 'conditions', 'primary_physician',
@@ -1765,7 +1752,7 @@ app.post('/update-profile', async (req, res) => {
   if (!canEdit) return res.status(403).json({ error: 'Profile not found or access denied' });
 
   const allowed = [
-    'first_name', 'last_name', 'preferred_name', 'date_of_birth', 'blood_type',
+    'first_name', 'last_name', 'preferred_name', 'date_of_birth', 'blood_type', 'height', 'weight',
     'ec1_name', 'ec1_relationship', 'ec1_phone',
     'ec2_name', 'ec2_relationship', 'ec2_phone',
     'allergies', 'medications', 'conditions', 'primary_physician',
@@ -2771,6 +2758,21 @@ app.post('/cron/drip', async (req, res) => {
 // for phone viewing and sharing. No AcroForm template — drawn
 // programmatically with pdf-lib so layout is fully controlled.
 // ============================================================
+// Parsed from the string, not new Date(), so a UTC midnight date can't slip back a month.
+function bornLine(dob) {
+  const [y, m] = (dob || '').split('-').map(Number);
+  if (!y || !m) return '';
+  return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + y;
+}
+
+function vitalsLine(profile) {
+  return [
+    profile.bt && `Blood type: ${profile.bt}`,
+    profile.ht && `Height: ${profile.ht}`,
+    profile.wt && `Weight: ${profile.wt}`,
+  ].filter(Boolean).join(' · ');
+}
+
 async function generateSharePdf(profile) {
   const RED       = rgb(0.816, 0.192, 0.176);
   const BLACK     = rgb(0.102, 0.102, 0.102);
@@ -2826,6 +2828,8 @@ async function generateSharePdf(profile) {
     if (age > 0) vitals.push(`Age ${age}`);
   }
   if (profile.bt) vitals.push(`Blood Type: ${profile.bt}`);
+  if (profile.ht) vitals.push(`Height: ${profile.ht}`);
+  if (profile.wt) vitals.push(`Weight: ${profile.wt}`);
   if (vitals.length) {
     page.drawText(vitals.join('   ·   '), { x: MARGIN, y, font: reg, size: 10, color: GRAY });
     y -= 14;
@@ -2946,21 +2950,15 @@ app.post('/one-time-submit', async (req, res) => {
     const cardForm = cardPdf.getForm();
     const setCard  = (n, v) => { try { cardForm.getTextField(n).setText(v || ''); } catch (_) {} };
 
-    let age = '';
-    if (profile.dob) {
-      const dob   = new Date(profile.dob);
-      const today = new Date();
-      let a = today.getFullYear() - dob.getFullYear();
-      const m = today.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) a--;
-      age = String(a);
-    }
-
     setCard('first_name',         profile.fn);
     setCard('last_name',          profile.ln);
+    setCard('blood_type',         profile.bt);
+    setCard('allergies',          profile.al);
     setCard('medical_conditions', profile.cond);
     setCard('medications',        profile.med);
-    setCard('age',                age);
+    setCard('born',               bornLine(profile.dob));
+    setCard('height',             profile.ht);
+    setCard('weight',             profile.wt);
     setCard('contact1_name',      profile.contacts?.[0]?.n);
     setCard('contact1_phone',     profile.contacts?.[0]?.p);
     setCard('contact2_name',      profile.contacts?.[1]?.n);
@@ -2982,7 +2980,7 @@ app.post('/one-time-submit', async (req, res) => {
 
     setProf('First Name', profile.fn);
     setProf('Last name',  profile.ln);
-    setProf('Blood type height weight etc', profile.bt);
+    setProf('Blood type height weight etc', vitalsLine(profile));
     setProf('Medication animal environmental etc', profile.al);
     setProf('Medical conditions', profile.cond);
     setProf('Medications',        profile.med);

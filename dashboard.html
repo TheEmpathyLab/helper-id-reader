@@ -564,6 +564,17 @@
           </div>
         </div>
 
+        <div class="hid-input-row">
+          <div>
+            <div class="hid-label">Height</div>
+            <input class="hid-input" type="text" id="f-ht" placeholder="e.g. 5' 6&quot;" maxlength="12" />
+          </div>
+          <div>
+            <div class="hid-label">Weight</div>
+            <input class="hid-input" type="text" id="f-wt" placeholder="e.g. 150 lb" maxlength="12" />
+          </div>
+        </div>
+
         <hr class="hid-divider" style="margin:16px 0;" />
         <div class="hid-card-title" style="margin-bottom:12px;">Emergency Contact 1</div>
         <div class="hid-input-row">
@@ -1096,6 +1107,8 @@
       setVal('f-pref',  p.preferred_name     || '');
       setVal('f-dob',   isoToDob(p.date_of_birth || ''));
       setVal('f-bt',    p.blood_type         || '');
+      setVal('f-ht',    p.height             || '');
+      setVal('f-wt',    p.weight             || '');
       setVal('f-ec1n',  p.ec1_name           || '');
       setVal('f-ec1r',  p.ec1_relationship   || '');
       setVal('f-ec1p',  p.ec1_phone          || '');
@@ -1148,6 +1161,8 @@
         preferred_name:     getVal('f-pref'),
         date_of_birth:      dobISO,
         blood_type:         getVal('f-bt'),
+        height:             getVal('f-ht'),
+        weight:             getVal('f-wt'),
         ec1_name:           getVal('f-ec1n'),
         ec1_relationship:   getVal('f-ec1r'),
         ec1_phone:          getVal('f-ec1p'),

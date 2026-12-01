@@ -23,7 +23,7 @@ function renderForm(targetId) {
       </div>
       <div class="hid-input-row">
         <div class="hid-form-group">
-          <label class="hid-label" for="dob">Date of Birth <span class="hid-hint">(used to display age only)</span></label>
+          <label class="hid-label" for="dob">Date of Birth <span class="hid-hint">(only month and year print on your card)</span></label>
           <input class="hid-input" type="date" id="dob" />
         </div>
         <div class="hid-form-group">
@@ -36,6 +36,16 @@ function renderForm(targetId) {
             <option>AB+</option><option>AB-</option>
             <option>O+</option><option>O-</option>
           </select>
+        </div>
+      </div>
+      <div class="hid-input-row">
+        <div class="hid-form-group">
+          <label class="hid-label" for="height">Height <span class="hid-hint">(optional)</span></label>
+          <input class="hid-input" type="text" id="height" placeholder="5' 6&quot;" maxlength="12" />
+        </div>
+        <div class="hid-form-group">
+          <label class="hid-label" for="weight">Weight <span class="hid-hint">(optional)</span></label>
+          <input class="hid-input" type="text" id="weight" placeholder="150 lb" maxlength="12" />
         </div>
       </div>
     </div>
@@ -211,6 +221,8 @@ function buildProfile() {
     ln:       document.getElementById('lastName').value.trim(),
     dob:      document.getElementById('dob').value.trim(),
     bt:       document.getElementById('bloodType').value.trim(),
+    ht:       document.getElementById('height').value.trim(),
+    wt:       document.getElementById('weight').value.trim(),
     contacts,
     al:       document.getElementById('allergies').value.trim(),
     med:      document.getElementById('medications').value.trim(),

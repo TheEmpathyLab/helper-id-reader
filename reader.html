@@ -647,6 +647,8 @@
       let vitalsHtml = '';
       if (profile.bt) vitalsHtml += '<div class="info-row"><strong>Blood type:</strong> ' + esc(profile.bt) + '</div>';
       if (age)        vitalsHtml += '<div class="info-row"><strong>Age:</strong> ' + age + '</div>';
+      if (profile.ht) vitalsHtml += '<div class="info-row"><strong>Height:</strong> ' + esc(profile.ht) + '</div>';
+      if (profile.wt) vitalsHtml += '<div class="info-row"><strong>Weight:</strong> ' + esc(profile.wt) + '</div>';
       if (!vitalsHtml) vitalsHtml = '<div class="info-empty">Not provided</div>';
       vitalsEl.innerHTML = vitalsHtml;
 
@@ -745,6 +747,8 @@
         pn:       p.preferred_name   || '',
         dob:      p.date_of_birth    || '',
         bt:       p.blood_type       || '',
+        ht:       p.height           || '',
+        wt:       p.weight           || '',
         al:       p.allergies        || '',
         med:      p.medications      || '',
         cond:     p.conditions       || '',
