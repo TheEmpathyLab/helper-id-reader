@@ -29,6 +29,7 @@ api/
                       Overwrite and push to update the design — no code changes needed.
   package.json      — Node dependencies (pdf-lib, SendGrid, Supabase, Stripe, bcryptjs, etc.)
 docs/               — Design assets and reference PDFs. NOT deployed to server.
+  youtube/, linkedin/ — One folder per channel for its assets and copy. New channel → new folder.
 session-log/        — Session reviews. One file per session. Local only: gitignored, never committed.
 supabase/
   schema.sql        — Authoritative DB schema. All migrations documented here as comments.
