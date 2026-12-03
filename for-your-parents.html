@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helper-ID — For Your Parents</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-588PV5KMPT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-588PV5KMPT');
+  </script>
+  <link rel="canonical" href="https://helper-id.com/for-your-parents.html" />
+  <meta name="description" content="Get Mom or Dad's emergency contacts, medications and doctors in one place while you're home. The $5 Emergency PDF Kit, filled in together." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Get Mom's emergency info in order while you're home." />
+  <meta property="og:description" content="Get Mom or Dad's emergency contacts, medications and doctors in one place while you're home. The $5 Emergency PDF Kit, filled in together." />
+  <meta property="og:url" content="https://helper-id.com/for-your-parents.html" />
+  <meta property="og:image" content="https://helper-id.com/images/og-for-your-parents.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="hid-style.css" />
+  <style>
+    .fp-hero {
+      padding: 56px 24px 48px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: center;
+    }
+    .fp-hero h1 { font-family: var(--font-display); font-size: 2.6rem; line-height: 1.15; margin-bottom: 16px; }
+    .fp-hero h1 em { font-style: normal; color: var(--red); }
+    .fp-hero p { font-size: 1.05rem; color: var(--gray-dark); line-height: 1.7; margin-bottom: 28px; }
+    .fp-hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .fp-hero-note { font-size: 0.85rem; color: var(--gray-mid); }
+    .fp-hero-img { border-radius: var(--radius-lg); overflow: hidden; height: 400px; }
+    .fp-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media(max-width:720px) {
+      .fp-hero { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
+      .fp-hero h1 { font-size: 2rem; }
+      .fp-hero-img { height: 260px; }
+    }
+
+    .fp-problem { background: var(--black); color: white; padding: 56px 24px; }
+    .fp-problem-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .fp-problem .hid-section-label { color: #F87171; }
+    .fp-problem h2 { font-family: var(--font-display); font-size: 1.9rem; color: white; line-height: 1.2; margin-bottom: 16px; }
+    .fp-problem p { font-size: 0.95rem; color: #aaa; line-height: 1.7; }
+    .fp-questions { list-style: none; }
+    .fp-questions li { font-size: 0.98rem; color: #ddd; padding: 12px 0; border-bottom: 1px solid #333; display: flex; gap: 12px; }
+    .fp-questions li::before { content: '?'; color: #F87171; font-weight: 700; flex-shrink: 0; width: 14px; }
+    @media(max-width:720px) { .fp-problem-inner { grid-template-columns: 1fr; gap: 28px; } }
+
+    .fp-section { padding: 56px 24px; border-top: 1.5px solid var(--border); }
+    .fp-inner { max-width: var(--max-width); margin: 0 auto; }
+    .fp-header { text-align: center; margin-bottom: 40px; }
+    .fp-header h2 { font-family: var(--font-display); font-size: 1.9rem; margin-bottom: 8px; }
+    .fp-header p { font-size: 0.95rem; color: var(--gray-dark); max-width: 560px; margin: 0 auto; }
+
+    .fp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .fp-step { text-align: center; padding: 0 12px; }
+    .fp-step-num { width: 44px; height: 44px; background: var(--red); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; margin: 0 auto 16px; }
+    .fp-step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .fp-step p { font-size: 0.9rem; color: var(--gray-dark); line-height: 1.6; }
+    @media(max-width:720px) { .fp-steps { grid-template-columns: 1fr; } }
+
+    .fp-kit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .fp-kit-item { border: 2px solid var(--border); border-radius: var(--radius-lg); padding: 28px 24px; }
+    .fp-kit-item .fp-kit-where { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+    .fp-kit-item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .fp-kit-item p { font-size: 0.9rem; color: var(--gray-dark); line-height: 1.6; }
+    @media(max-width:720px) { .fp-kit { grid-template-columns: 1fr; } }
+
+    .fp-talk { background: #FAFAFA; }
+    .fp-talk-box { max-width: 640px; margin: 0 auto; }
+    .fp-talk-box h2 { font-family: var(--font-display); font-size: 1.9rem; margin-bottom: 12px; text-align: center; }
+    .fp-talk-box > p { font-size: 0.95rem; color: var(--gray-dark); line-height: 1.7; text-align: center; margin-bottom: 24px; }
+    .fp-line { background: white; border-left: 4px solid var(--red); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; padding: 16px 20px; margin-bottom: 12px; }
+    .fp-line q { font-family: var(--font-display); font-size: 1.15rem; color: var(--black); quotes: '“' '”'; }
+    .fp-line span { display: block; font-size: 0.82rem; color: var(--gray-mid); margin-top: 6px; }
+
+    .fp-cta { padding: 56px 24px; text-align: center; border-top: 1.5px solid var(--border); }
+    .fp-cta h2 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 12px; }
+    .fp-cta p { font-size: 0.95rem; color: var(--gray-dark); margin: 0 auto 28px; max-width: 520px; }
+    .fp-member { margin: 40px auto 0; max-width: 520px; padding-top: 28px; border-top: 1.5px solid var(--border); }
+    .fp-member p { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+
+  <header class="hid-header">
+    <a href="index.html" class="hid-logo">
+      <div class="hid-logo-mark">HID</div>
+      <span class="hid-logo-text">Helper<span>-ID</span></span>
+    </a>
+    <nav class="hid-nav">
+      <a href="products.html">Products</a>
+      <a href="membership.html">Membership</a>
+      <a href="helper-notes.html">Helper Notes</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a href="dashboard.html" class="hid-btn hid-btn-outline" style="font-size:0.85rem;padding:8px 16px;">Member Login</a>
+    <button type="button" class="hid-nav-toggle" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.closest('.hid-header').classList.toggle('nav-open'))">☰</button>
+  </header>
+
+  <div class="fp-hero">
+    <div>
+      <span class="hid-badge hid-badge-red" style="margin-bottom:16px;display:inline-block;">Before you head home for the holidays</span>
+      <h1>Get Mom's emergency info in order <em>while you're home.</em></h1>
+      <p>When something happens to a parent, the same questions come fast: What do they take? Who's their doctor? Who else do we call? The Emergency PDF Kit puts the answers in one place. Fill it in together, in one sitting.</p>
+      <div class="fp-hero-cta">
+        <a href="#" data-stripe="kitPdf" target="_blank" class="hid-btn hid-btn-primary hid-btn-lg">Get the Kit — $5 →</a>
+        <span class="fp-hero-note">One time. No subscription. No app.</span>
+      </div>
+    </div>
+    <div class="fp-hero-img">
+      <img src="images/helper-id-community-kit.jpg" alt="Printed Helper-ID emergency information pages and stickers on a wooden table" />
+    </div>
+  </div>
+
+  <section class="fp-problem">
+    <div class="fp-problem-inner">
+      <div>
+        <span class="hid-section-label">The Call Nobody Plans For</span>
+        <h2>Most families keep this in one person's head. Usually the person who needs help.</h2>
+        <p>It's in a pill organizer, a drawer of insurance cards, a contact list on a phone nobody else can unlock. When a paramedic, an ER nurse, or a neighbor asks, the people around your parent are left guessing.</p>
+      </div>
+      <ul class="fp-questions">
+        <li>Which medications, and how much?</li>
+        <li>Any allergies, especially to medications?</li>
+        <li>What conditions should a doctor know about?</li>
+        <li>Which insurance, and what's the member number?</li>
+        <li>Who should be called, and in what order?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fp-section">
+    <div class="fp-inner">
+      <div class="fp-header">
+        <span class="hid-section-label">How It Works</span>
+        <h2>One visit. One conversation. Done.</h2>
+        <p>You don't need to be a medical expert or bring a binder. Just you, your parent, and their pill bottles.</p>
+      </div>
+      <div class="fp-steps">
+        <div class="fp-step">
+          <div class="fp-step-num">1</div>
+          <h3>Get the kit</h3>
+          <p>$5, one time. We email you a link to the form right away.</p>
+        </div>
+        <div class="fp-step">
+          <div class="fp-step-num">2</div>
+          <h3>Sit down together</h3>
+          <p>Fill in the form with your parent: contacts, medications, allergies, conditions, insurance. They decide what goes on it.</p>
+        </div>
+        <div class="fp-step">
+          <div class="fp-step-num">3</div>
+          <h3>Print it and share it</h3>
+          <p>Three ready-to-print PDFs arrive by email. Put the card in their wallet, the sheet on the fridge, and send the phone copy to your siblings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fp-section">
+    <div class="fp-inner">
+      <div class="fp-header">
+        <span class="hid-section-label">What's in the $5 Kit</span>
+        <h2>Three copies, three places help might come from.</h2>
+      </div>
+      <div class="fp-kit">
+        <div class="fp-kit-item">
+          <div class="fp-kit-where">In their wallet</div>
+          <h3>Folded wallet card</h3>
+          <p>Contacts, conditions, medications, allergies and insurance. Goes everywhere they go.</p>
+        </div>
+        <div class="fp-kit-item">
+          <div class="fp-kit-where">On the fridge</div>
+          <h3>Full emergency profile</h3>
+          <p>Everything on one page, where anyone in the house can find it.</p>
+        </div>
+        <div class="fp-kit-item">
+          <div class="fp-kit-where">On your phone</div>
+          <h3>Phone-friendly copy</h3>
+          <p>For you and your siblings. Pull it up at the ER, the pharmacy, or a new doctor's office.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fp-section fp-talk">
+    <div class="fp-talk-box">
+      <span class="hid-section-label" style="display:block;text-align:center;">How to Bring It Up</span>
+      <h2>It doesn't have to be a heavy conversation.</h2>
+      <p>Parents don't always love being "taken care of." These openers keep it light, and keep it about the family.</p>
+      <div class="fp-line"><q>I did one of these for myself. Can we do yours while I'm here?</q><span>Make it something you're doing too, not something you're doing to them.</span></div>
+      <div class="fp-line"><q>If I ever get a call about you, I want to know what to tell them.</q><span>It's about your peace of mind, which is true.</span></div>
+      <div class="fp-line"><q>Grab your pill bottles. This takes one cup of coffee.</q><span>Keep it small and specific. It's a form, not a lecture.</span></div>
+    </div>
+  </section>
+
+  <section class="fp-cta">
+    <span class="hid-section-label">Before You Head Back Home</span>
+    <h2>Leave them with one less thing to worry about.</h2>
+    <p>And leave yourself with the answers, wherever you are when the phone rings.</p>
+    <a href="#" data-stripe="kitPdf" target="_blank" class="hid-btn hid-btn-primary hid-btn-lg">Get the Kit — $5 →</a>
+    <div class="fp-member">
+      <p>Want a live profile you can update from anywhere, that a responder can open with a tap? Family Membership covers your parents and you. It's coming soon.</p>
+      <button type="button" class="hid-btn hid-btn-outline" data-waitlist="family">Get on the Family Membership List</button>
+    </div>
+  </section>
+
+  <footer class="hid-footer">
+    <div class="hid-footer-logo">
+      <div class="hid-logo-mark">HID</div>
+      <span>Helper-ID</span>
+    </div>
+    <p>Emergency identification for your community. &nbsp;·&nbsp; <a href="about.html">About</a> &nbsp;·&nbsp; <a href="trust.html">Privacy &amp; Terms</a> &nbsp;·&nbsp; <a href="faq.html">FAQ</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    document.querySelectorAll('[data-stripe="kitPdf"]').forEach(el => el.href = HID_CONFIG.stripe.kitPdf);
+  </script>
+  <script src="hid-waitlist.js"></script>
+  <script src="hid-attribution.js"></script>
+</body>
+</html>
