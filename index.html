@@ -129,6 +129,27 @@
     @media(max-width:620px) {
       .why-grid { grid-template-columns:1fr; gap:20px; }
     }
+
+    /* ---- Explainer video (player loads only on click: no YouTube requests or cookies until play) ---- */
+    .video-section { border-top: 1.5px solid var(--border); padding: 56px 24px; }
+    .video-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; align-items: center; }
+    .video-copy h2 { font-family: var(--font-display); font-size: 2rem; line-height: 1.15; margin-bottom: 12px; }
+    .video-copy p { color: var(--gray-dark); font-size: 1rem; line-height: 1.7; margin-bottom: 24px; }
+    .video-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .video-cta .hid-btn { font-size: 0.95rem; padding: 11px 18px; }
+    .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #000; }
+    .video button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: none; }
+    .video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    .video-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--red); box-shadow: 0 6px 24px rgba(0,0,0,0.3); transition: transform 0.15s; }
+    .video-play::after { content: ''; position: absolute; left: 34px; top: 26px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #fff; }
+    .video button:hover .video-play, .video button:focus-visible .video-play { transform: scale(1.08); }
+    .video-meta { font-size: 0.82rem; color: var(--gray-mid); margin-top: 10px; }
+    @media(max-width:720px) {
+      .video-inner { grid-template-columns: 1fr; gap: 24px; }
+      .video-copy h2 { font-size: 1.7rem; }
+      .video-play { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
+      .video-play::after { left: 27px; top: 20px; border-width: 14px 0 14px 22px; }
+    }
   </style>
 </head>
 <body>
@@ -178,6 +199,29 @@
       <div id="hero-error">Invalid CODE or PIN format. Please try again.</div>
     </div>
 
+  </section>
+
+  <section class="video-section" id="video">
+    <div class="video-inner">
+      <div>
+        <div class="video" id="video-player">
+          <button type="button" aria-label="Play video: What is Helper-ID? (59 seconds)">
+            <img src="images/video-what-is-helper-id.jpg" alt="" width="1280" height="720" loading="lazy" />
+            <span class="video-play"></span>
+          </button>
+        </div>
+        <div class="video-meta">59 seconds &nbsp;·&nbsp; Captions on</div>
+      </div>
+      <div class="video-copy">
+        <span class="hid-section-label">New to Helper-ID?</span>
+        <h2>What is Helper-ID?</h2>
+        <p>Most of us carry our lives in our heads: names, numbers, medical details. But in an emergency, memory isn't reliable. Helper-ID makes sure the right information and the right people are there when it matters most.</p>
+        <div class="video-cta">
+          <a href="#" data-stripe="kitPdf" target="_blank" class="hid-btn hid-btn-primary">Get the Kit — $5 →</a>
+          <a href="#products" class="hid-btn hid-btn-outline">See all options</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="products-section" id="products">
@@ -314,6 +358,15 @@
     // Wire Stripe links from config
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('[data-stripe="kitPdf"]').forEach(el => el.href = HID_CONFIG.stripe.kitPdf);
+      document.querySelector('#video-player button').addEventListener('click', function () {
+        const frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/br4ZrUyhV-k?autoplay=1&rel=0&cc_load_policy=1';
+        frame.title = 'What is Helper-ID?';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        this.replaceWith(frame);
+        if (window.gtag) gtag('event', 'video_play', { video_title: 'What is Helper-ID?', page: 'home' });
+      });
     });
 
     function heroLookup() {
