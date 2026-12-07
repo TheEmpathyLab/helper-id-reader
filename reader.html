@@ -124,15 +124,17 @@
     /* Identity row */
     .identity-row {
       display: flex;
+      flex-direction: column;
       align-items: flex-start;
       gap: 14px;
       padding: 16px 16px 14px;
     }
     .photo-wrap {
       flex-shrink: 0;
-      width: 76px;
-      height: 76px;
-      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1;
+      border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 3px 10px rgba(0,0,0,0.15);
       background: #e8e8e8;
@@ -151,11 +153,11 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-display);
-      font-size: var(--text-2xl);
+      font-size: 5rem;
       color: #aaa;
       background: #ececec;
     }
-    .name-block { flex: 1; padding-top: 2px; }
+    .name-block { width: 100%; }
     .you-helping {
       font-size: var(--text-xs);
       font-weight: 600;
