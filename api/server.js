@@ -38,6 +38,14 @@ function emailLink(path, campaign) {
   return `${SITE_URL}${p}?utm_source=helper-id&utm_medium=email&utm_campaign=${campaign}${hash ? '#' + hash : ''}`;
 }
 
+function pdfName(first, last, base) {
+  const name = [first, last]
+    .map(n => (n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, ''))
+    .filter(Boolean)
+    .join('-');
+  return name ? `${name}_${base}` : base;
+}
+
 // card-template.pdf ships with every field's font size set to 0 (Acrobat
 // auto-fit), which renders a different size per field depending on box
 // dimensions and text length. Forcing one fixed size keeps the card visually
@@ -407,7 +415,7 @@ app.post('/card-pdf', async (req, res) => {
     const pdfBytes = await pdf.save();
 
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', 'attachment; filename="helper-id-card.pdf"');
+    res.setHeader('Content-Disposition', `attachment; filename="${pdfName(profile.first_name, profile.last_name, 'helper-id-card.pdf')}"`);
     return res.send(Buffer.from(pdfBytes));
   } catch (err) {
     console.error('/card-pdf:', err.message);
@@ -491,7 +499,7 @@ app.post('/card-pdf/email', async (req, res) => {
       </div>`,
       attachments: [{
         content:     Buffer.from(pdfBytes).toString('base64'),
-        filename:    'helper-id-card.pdf',
+        filename:    pdfName(profile.first_name, profile.last_name, 'helper-id-card.pdf'),
         type:        'application/pdf',
         disposition: 'attachment',
       }],
@@ -594,7 +602,7 @@ app.post('/profile-pdf/email', async (req, res) => {
         </div>`,
       attachments: [{
         content:     Buffer.from(pdfBytes).toString('base64'),
-        filename:    'helper-id-emergency-profile.pdf',
+        filename:    pdfName(profile.first_name, profile.last_name, 'helper-id-emergency-profile.pdf'),
         type:        'application/pdf',
         disposition: 'attachment',
       }],
@@ -701,7 +709,7 @@ app.post('/email-pdf', async (req, res) => {
       `,
       attachments: [{
         content:     Buffer.from(pdfBytes).toString('base64'),
-        filename:    'helper-id-emergency-profile.pdf',
+        filename:    pdfName(profile.fn, profile.ln, 'helper-id-emergency-profile.pdf'),
         type:        'application/pdf',
         disposition: 'attachment',
       }],
@@ -3046,19 +3054,19 @@ app.post('/one-time-submit', async (req, res) => {
       attachments: [
         {
           content:     Buffer.from(cardBytes).toString('base64'),
-          filename:    'helper-id-wallet-card.pdf',
+          filename:    pdfName(profile.fn, profile.ln, 'helper-id-wallet-card.pdf'),
           type:        'application/pdf',
           disposition: 'attachment',
         },
         {
           content:     Buffer.from(profBytes).toString('base64'),
-          filename:    'helper-id-emergency-profile.pdf',
+          filename:    pdfName(profile.fn, profile.ln, 'helper-id-emergency-profile.pdf'),
           type:        'application/pdf',
           disposition: 'attachment',
         },
         {
           content:     Buffer.from(shareBytes).toString('base64'),
-          filename:    'helper-id-share.pdf',
+          filename:    pdfName(profile.fn, profile.ln, 'helper-id-share.pdf'),
           type:        'application/pdf',
           disposition: 'attachment',
         },

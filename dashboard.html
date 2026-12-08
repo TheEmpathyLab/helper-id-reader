@@ -896,7 +896,7 @@
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a');
       a.href     = url;
-      a.download = 'helper-id-card.pdf';
+      a.download = res.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1] || 'helper-id-card.pdf';
       a.click();
       URL.revokeObjectURL(url);
 
@@ -1312,7 +1312,7 @@
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a');
       a.href     = url;
-      a.download = 'helper-id-card.pdf';
+      a.download = res.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1] || 'helper-id-card.pdf';
       a.click();
       URL.revokeObjectURL(url);
     }
