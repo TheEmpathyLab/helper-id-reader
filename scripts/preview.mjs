@@ -22,7 +22,10 @@ http.createServer(async (req, res) => {
       headers: { 'content-type': req.headers['content-type'] || 'application/json' },
       body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks),
     });
-    res.writeHead(upstream.status, { 'content-type': upstream.headers.get('content-type') || 'application/json' });
+    const headers = { 'content-type': upstream.headers.get('content-type') || 'application/json' };
+    const disposition = upstream.headers.get('content-disposition');
+    if (disposition) headers['content-disposition'] = disposition;
+    res.writeHead(upstream.status, headers);
     return res.end(Buffer.from(await upstream.arrayBuffer()));
   }
   const path = normalize(join(ROOT, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname)));
