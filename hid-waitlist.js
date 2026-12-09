@@ -8,9 +8,9 @@
     <div class="hid-modal-card" role="dialog" aria-modal="true" aria-labelledby="waitlist-title">
       <button class="hid-modal-close" type="button" aria-label="Close">&times;</button>
       <div id="waitlist-form-state">
-        <span class="hid-section-label">Coming Soon</span>
+        <span class="hid-section-label">Coming Early 2027</span>
         <h3 id="waitlist-title">Get on the list</h3>
-        <p class="hid-modal-text">We'll email you when <strong id="waitlist-plan"></strong> opens. No spam — just the one note.</p>
+        <p class="hid-modal-text">We'll email you when <strong id="waitlist-plan"></strong> opens in early 2027. The first 100 households become Founding Members: about 50% off the first year. No spam.</p>
         <form id="waitlist-form" novalidate>
           <input class="hid-input" type="email" id="waitlist-email" placeholder="you@example.com" autocomplete="email" required />
           <div class="hid-alert hid-alert-error" id="waitlist-error" hidden></div>
@@ -19,7 +19,7 @@
       </div>
       <div id="waitlist-done-state" hidden>
         <h3>You're on the list.</h3>
-        <p class="hid-modal-text">We'll let you know as soon as memberships open. In the meantime, the Emergency PDF Kit gets you covered today.</p>
+        <p class="hid-modal-text">We'll let you know as soon as memberships open in early 2027. If you're one of the first 100 households, you're a Founding Member. In the meantime, the Emergency PDF Kit gets you covered today.</p>
         <button class="hid-btn hid-btn-outline hid-btn-full" type="button" data-close>Close</button>
       </div>
     </div>`;

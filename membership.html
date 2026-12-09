@@ -73,6 +73,19 @@
     .product-card:hover { box-shadow: var(--shadow-lg); }
     .product-card.featured { border-color: var(--red); border-width: 2.5px; }
     .product-card.soon { border-color: var(--gray-mid); border-width: 2.5px; }
+    .launch-banner { background: var(--black); color: var(--white); text-align: center; padding: 12px 20px; font-size: 0.92rem; line-height: 1.5; }
+    .launch-banner a { color: var(--white); font-weight: 700; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .planned-price { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 2px; }
+    .founding-price { font-size: 0.9rem; color: var(--black); margin: -12px 0 18px; }
+    .founding-price strong { color: var(--red); }
+    .founding-box { max-width: 680px; margin: 40px auto 0; border: 2.5px solid var(--red); border-radius: var(--radius-lg); padding: 28px 24px; background: var(--white); }
+    .founding-box h3 { font-family: var(--font-display); font-size: 1.4rem; color: var(--black); margin-bottom: 6px; }
+    .founding-box > p { font-size: 0.95rem; color: var(--gray-dark); line-height: 1.6; margin-bottom: 14px; }
+    .founding-box ul { margin: 0 0 18px 20px; }
+    .founding-box li { font-size: 0.95rem; line-height: 1.6; color: var(--gray-dark); margin-bottom: 6px; }
+    .founding-box li strong { color: var(--black); }
+    .founding-box > .founding-fine { font-size: 0.8rem; color: var(--gray-mid); line-height: 1.5; margin-top: 12px; }
     .product-card.featured::before {
       content: '★ Available Now';
       position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
@@ -152,12 +165,19 @@
     <button type="button" class="hid-nav-toggle" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.closest('.hid-header').classList.toggle('nav-open'))">☰</button>
   </header>
 
+  <div class="launch-banner">
+    Memberships open in early 2027. The first 100 households on the waitlist become Founding Members. Need something today? <a href="#" data-stripe="kitPdf" target="_blank">The $5 Emergency PDF Kit is available now →</a>
+  </div>
+
   <!-- Hero -->
   <div class="member-hero">
-    <span class="hid-badge hid-badge-red" style="margin-bottom:16px;display:inline-block;">Full Membership</span>
+    <span class="hid-badge hid-badge-red" style="margin-bottom:16px;display:inline-block;">Membership · Coming Early 2027</span>
     <h1>You're the kind of person who <em>looks out for others.</em></h1>
-    <p>Helper-ID membership means the people who look out for you will have what they need — the moment they need it. Emergency contacts, medical information, and care instructions, ready instantly.</p>
-    <a href="#pricing" class="hid-btn hid-btn-primary hid-btn-lg">See Membership Plans →</a>
+    <p>Helper-ID membership will mean the people who look out for you have what they need — the moment they need it. Emergency contacts, medical information, and care instructions, ready instantly. Memberships open in early 2027.</p>
+    <div class="hero-actions">
+      <button type="button" class="hid-btn hid-btn-primary hid-btn-lg" data-waitlist="individual">Join the Waitlist →</button>
+      <a href="#" data-stripe="kitPdf" target="_blank" class="hid-btn hid-btn-outline hid-btn-lg">Get the $5 Kit Today</a>
+    </div>
   </div>
 
   <!-- What's included -->
@@ -165,7 +185,7 @@
     <div class="included-inner">
       <span class="hid-section-label">What You Get</span>
       <h2>Everything you need to be ready.</h2>
-      <p>Start with the Emergency PDF Kit today. Memberships, coming soon, turn the same information into a live profile anyone can reach with a tap.</p>
+      <p>Start with the Emergency PDF Kit today. Memberships, opening in early 2027, will turn the same information into a live profile anyone can reach with a tap.</p>
       <div class="included-group">
         <div class="included-group-head"><span class="product-tier tier-diy">Available Now</span><h3>Emergency PDF Kit — $5</h3></div>
       <div class="included-grid">
@@ -214,7 +234,7 @@
       </div>
       </div>
       <div class="included-group soon">
-        <div class="included-group-head"><span class="product-tier tier-individual">Coming Soon</span><h3>Individual &amp; Family Membership — everything in the kit, plus:</h3></div>
+        <div class="included-group-head"><span class="product-tier tier-individual">Coming Early 2027</span><h3>Individual &amp; Family Membership — everything in the kit, plus:</h3></div>
       <div class="included-grid">
         <div class="included-item">
           <span class="included-check">✓</span>
@@ -275,8 +295,8 @@
     <div class="pricing-inner">
       <div class="pricing-header">
         <span class="hid-section-label">Plans</span>
-        <h2>Choose your membership.</h2>
-        <p>One profile or the whole household — both plans include everything above.</p>
+        <h2>Start today. Memberships open in early 2027.</h2>
+        <p>The $5 kit is available now. Individual and Family memberships include everything above; prices shown are planned.</p>
       </div>
       <div class="product-grid">
 
@@ -303,7 +323,9 @@
           <div class="product-icon">🪪</div>
           <div class="product-name">Individual Membership</div>
           <div class="product-tagline">One profile, fully hosted and ready — for yourself.</div>
+          <div class="planned-price">Planned price</div>
           <div class="product-price">$55 <span class="sub">per year</span></div>
+          <div class="founding-price">Founding Members: <strong>$25</strong> for the first year</div>
           <ul class="product-features">
             <li class="highlight">One hosted emergency profile</li>
             <li>NFC card shipped to you</li>
@@ -313,7 +335,7 @@
             <li class="highlight">Photo on your profile</li>
             <li>Access log and member dashboard</li>
           </ul>
-          <button type="button" class="hid-btn hid-btn-secondary hid-btn-full" data-waitlist="individual">Coming Soon<span class="hid-btn-sub">Get on the List</span></button>
+          <button type="button" class="hid-btn hid-btn-secondary hid-btn-full" data-waitlist="individual">Coming Early 2027<span class="hid-btn-sub">Join the Waitlist</span></button>
         </div>
 
         <!-- Family -->
@@ -322,7 +344,9 @@
           <div class="product-icon">🤝</div>
           <div class="product-name">Family Membership</div>
           <div class="product-tagline">Multiple profiles for the people you live with and care for most.</div>
+          <div class="planned-price">Planned price</div>
           <div class="product-price">$99 <span class="sub">per year</span></div>
+          <div class="founding-price">Founding Members: <strong>$49</strong> for the first year</div>
           <ul class="product-features">
             <li class="highlight">Everything in Individual</li>
             <li class="highlight">Up to 4 profiles — one for each household member</li>
@@ -330,9 +354,22 @@
             <li>One account, one annual renewal</li>
             <li>Ideal for families, caregivers, and anyone with complex medical needs</li>
           </ul>
-          <button type="button" class="hid-btn hid-btn-secondary hid-btn-full" data-waitlist="family">Coming Soon<span class="hid-btn-sub">Get on the List</span></button>
+          <button type="button" class="hid-btn hid-btn-secondary hid-btn-full" data-waitlist="family">Coming Early 2027<span class="hid-btn-sub">Join the Waitlist</span></button>
         </div>
 
+      </div>
+
+      <div class="founding-box" id="founding">
+        <span class="hid-section-label">Founding Members</span>
+        <h3>The first 100 households on the waitlist.</h3>
+        <p>Join the waitlist before memberships open in early 2027 and, if you're one of the first 100 households, you become a Founding Member:</p>
+        <ul>
+          <li><strong>“Founding Member” on your Helper-ID profile</strong>, for good.</li>
+          <li><strong>About 50% off your first year:</strong> $25 for Individual (normally $55) or $49 for Family (normally $99). Renews at the regular price.</li>
+          <li><strong>Already bought a $5 Emergency PDF Kit?</strong> You're automatically a Founding Member, and you don't count toward the 100.</li>
+        </ul>
+        <button type="button" class="hid-btn hid-btn-primary" data-waitlist="individual">Join the Waitlist →</button>
+        <p class="founding-fine">One spot per household. A Family Membership counts as one household.</p>
       </div>
     </div>
   </section>
@@ -340,14 +377,14 @@
   <!-- How it works -->
   <section class="steps-section">
     <div class="steps-inner">
-      <span class="hid-section-label">Memberships — Coming Soon</span>
+      <span class="hid-section-label">Memberships — Coming Early 2027</span>
       <h2>Three steps to covered.</h2>
-      <p>Here's how Individual and Family memberships will work when they open. Join the waitlist and we'll tell you the day they launch. Need something today? The Emergency PDF Kit is available now.</p>
+      <p>Here's how Individual and Family memberships will work when they open in early 2027. Join the waitlist and we'll tell you the day they launch. Need something today? The Emergency PDF Kit is available now.</p>
       <div class="step-list">
         <div class="step-item">
           <div class="step-num">1</div>
           <h4>Get your NFC card</h4>
-          <p>When memberships open, complete checkout and your NFC card ships to your door within a few days.</p>
+          <p>When memberships open in early 2027, complete checkout and your NFC card will ship to your door within a few days.</p>
         </div>
         <div class="step-item">
           <div class="step-num">2</div>
@@ -380,12 +417,12 @@
       <div class="cta-tier">
         <div class="cta-tier-label">Individual</div>
         <div class="cta-tier-price">$55 <span class="sub">/ year</span></div>
-        <button type="button" class="hid-btn hid-btn-primary" data-waitlist="individual">Coming Soon<span class="hid-btn-sub">Get on the List</span></button>
+        <button type="button" class="hid-btn hid-btn-primary" data-waitlist="individual">Coming Early 2027<span class="hid-btn-sub">Join the Waitlist</span></button>
       </div>
       <div class="cta-tier">
         <div class="cta-tier-label">Family / Household</div>
         <div class="cta-tier-price">$99 <span class="sub">/ year</span></div>
-        <button type="button" class="hid-btn hid-btn-outline" style="color:white;border-color:white;" data-waitlist="family">Coming Soon<span class="hid-btn-sub">Get on the List</span></button>
+        <button type="button" class="hid-btn hid-btn-outline" style="color:white;border-color:white;" data-waitlist="family">Coming Early 2027<span class="hid-btn-sub">Join the Waitlist</span></button>
       </div>
     </div>
   </section>
