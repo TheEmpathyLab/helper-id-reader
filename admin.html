@@ -525,6 +525,7 @@
                 <th>Source</th>
                 <th>Purchased</th>
                 <th>Expires</th>
+                <th></th>
               </tr>
             </thead>
             <tbody id="kit-orders-tbody">
@@ -917,7 +918,7 @@
         document.getElementById('kit-orders-count').textContent = `${orders.length} total`;
         if (!orders.length) {
           document.getElementById('kit-orders-tbody').innerHTML =
-            '<tr><td colspan="6"><div class="empty-state">No kit sales yet.</div></td></tr>';
+            '<tr><td colspan="7"><div class="empty-state">No kit sales yet.</div></td></tr>';
           return;
         }
         document.getElementById('kit-orders-tbody').innerHTML = orders.map(o => {
@@ -929,11 +930,34 @@
             <td style="font-family:monospace;font-size:0.78rem;">${escHtml(o.source || '—')}</td>
             <td style="color:var(--gray-mid);font-size:0.82rem;">${timeAgo(o.created_at)}</td>
             <td style="color:var(--gray-mid);font-size:0.82rem;">${expires}</td>
+            <td>${o.used ? `<button class="action-btn muted" onclick="reopenKitForm('${o.id}', '${escHtml(o.email)}', this)">Reopen Form</button>` : ''}</td>
           </tr>`;
         }).join('');
       } catch {
         document.getElementById('kit-orders-tbody').innerHTML =
-          '<tr><td colspan="6"><div class="empty-state">Failed to load.</div></td></tr>';
+          '<tr><td colspan="7"><div class="empty-state">Failed to load.</div></td></tr>';
+      }
+    }
+
+    async function reopenKitForm(orderId, email, btn) {
+      if (!confirm(`Reopen the kit form for ${email}? They'll get an email with a fresh 7-day link.`)) return;
+      btn.disabled = true;
+      btn.textContent = 'Reopening…';
+      try {
+        const res = await fetch(`${API}/admin/kit-orders/reopen`, {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ session: _session, orderId }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed');
+        btn.textContent = 'Reopened ✓';
+        btn.style.color = '#065F46';
+      } catch (err) {
+        btn.textContent = 'Error';
+        btn.title = err.message;
+        btn.style.color = 'var(--red)';
+        btn.disabled = false;
       }
     }
 

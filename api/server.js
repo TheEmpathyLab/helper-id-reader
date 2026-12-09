@@ -2408,6 +2408,59 @@ app.post('/admin/kit-orders', requireAdmin, async (req, res) => {
   return res.json({ orders: data || [] });
 });
 
+// ---- POST /admin/kit-orders/reopen ----
+// Customers can't resubmit a kit form; Shelton reopens it when they report a mistake.
+app.post('/admin/kit-orders/reopen', requireAdmin, async (req, res) => {
+  const { orderId } = req.body;
+  if (!orderId) return res.status(400).json({ error: 'Missing orderId' });
+
+  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+  const { data: order } = await supabase
+    .from('one_time_orders')
+    .update({ used: false, expires_at: expiresAt })
+    .eq('id', orderId)
+    .select('email, token')
+    .maybeSingle();
+  if (!order) return res.status(404).json({ error: 'Order not found' });
+
+  const formUrl = `${SITE_URL}/fill.html?token=${order.token}`;
+  try {
+    await sgMail.send({
+      to:   order.email,
+      from: { email: FROM_EMAIL, name: 'Helper-ID' },
+      subject: 'Your Helper-ID form is open again',
+      html: `
+        <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;color:#1A1A1A;">
+          <div style="background:#D0312D;padding:14px 24px;">
+            <span style="color:white;font-weight:700;font-size:1.1rem;letter-spacing:-0.3px;">Helper-ID</span>
+          </div>
+          <div style="padding:28px 24px;">
+            <h2 style="font-size:1.3rem;margin-bottom:8px;">Your form is open again.</h2>
+            <p style="color:#666;margin-bottom:24px;line-height:1.7;">
+              Fill it out again with your corrections and submit. We'll email you a fresh set of PDFs.
+              This link works for 7 days.
+            </p>
+            <a href="${formUrl}"
+               style="display:inline-block;background:#D0312D;color:white;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:1rem;">
+              Fill Out My Form →
+            </a>
+          </div>
+          <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
+            <p style="color:#999;font-size:0.75rem;margin:0;">
+              Helper-ID &nbsp;·&nbsp;
+              <a href="${emailLink('/', 'form-reopened')}" style="color:#ccc;">helper-id.com</a>
+            </p>
+          </div>
+        </div>`,
+    });
+  } catch (err) {
+    console.error('/admin/kit-orders/reopen email failed:', err.message);
+    return res.status(502).json({ error: 'Form reopened, but the email failed to send' });
+  }
+
+  return res.json({ ok: true });
+});
+
 // ---- POST /admin/members ----
 // Full member list with profile status and flags.
 app.post('/admin/members', requireAdmin, async (req, res) => {
