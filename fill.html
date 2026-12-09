@@ -80,6 +80,76 @@
       font-size: 0.9rem;
       margin: 0;
     }
+    .review-section {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      background: var(--white);
+    }
+    .review-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .review-section-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .review-edit {
+      background: none;
+      border: none;
+      color: var(--red);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .review-row {
+      padding: 8px 0;
+      border-top: 1px solid #f0f0f0;
+    }
+    .review-row:first-of-type { border-top: none; }
+    .review-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 2px;
+    }
+    .review-value {
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: var(--black);
+      overflow-wrap: anywhere;
+    }
+    .review-value.empty {
+      color: #aaa;
+      font-style: italic;
+    }
+    .review-flag {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #92400E;
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+    .review-final {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #7F1D1D;
+      margin: 20px 0 4px;
+    }
   </style>
 </head>
 <body>
@@ -109,17 +179,37 @@
 
       <div id="hid-form-target"></div>
 
+      <div class="submit-row" id="form-actions">
+        <div id="review-err" style="color:var(--red);font-size:0.9rem;text-align:center;display:none;"></div>
+        <button class="hid-btn hid-btn-primary" type="button" onclick="showReview()">Review My Answers →</button>
+        <p class="submit-note">You'll check everything before your PDFs are made.</p>
+      </div>
+    </div>
+
+    <div id="state-review" style="display:none;">
+      <div class="fill-header">
+        <h1>Review your answers</h1>
+        <p>This is exactly what goes on your wallet card, emergency profile, and share sheet. Tap <strong>Edit</strong> to change anything.</p>
+      </div>
+
+      <div id="review-target"></div>
+
+      <div class="review-final" id="review-final">
+        <strong>Submitting is final.</strong> Once you send, this form closes and your PDFs are made from these answers. Please check names, phone numbers, and medications carefully.
+      </div>
+
       <div class="submit-row">
         <div id="submit-success">
           <h3>Done! Check your email.</h3>
-          <p>Your PDFs are on their way. Print them, fold the wallet card, and keep a copy somewhere accessible.</p>
+          <p>Your PDFs are on their way. Look for “Your Helper-ID Emergency Kit.” Print them, fold the wallet card, and keep a copy somewhere accessible.</p>
         </div>
         <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;cursor:pointer;font-size:var(--text-sm);color:var(--gray-dark);line-height:1.5;">
           <input type="checkbox" id="membershipInterest" style="margin-top:3px;flex-shrink:0;" />
           Yes, let me know when Helper-ID memberships launch — a hosted profile anyone can reach by tapping your card or entering your CODE + PIN.
         </label>
         <div id="submit-err"></div>
-        <button class="hid-btn hid-btn-primary" id="submit-btn" onclick="submitForm()">Send My PDFs →</button>
+        <button class="hid-btn hid-btn-primary" id="submit-btn" onclick="submitForm()">Looks Right, Send My PDFs →</button>
+        <button class="hid-btn hid-btn-secondary" id="back-btn" type="button" onclick="showForm(0)">← Back to Edit</button>
         <p class="submit-note">We'll email your print-ready PDFs immediately after you submit.</p>
       </div>
     </div>
@@ -166,6 +256,96 @@
       document.getElementById('invalid-msg').textContent      = msg;
     }
 
+    // Characters that fit each one-line PDF box (Courier: 7 pt on the card, 14 pt on the profile sheet).
+    // Re-measure when api/card-template.pdf or api/template.pdf changes (#114, #115).
+    const FITS = {
+      name:    { card: 25, sheet: 31 },
+      medical: { card: 55, sheet: 64 },
+      cName:   { card: 27, sheet: 25 },
+      cPhone:  { card: 25, sheet: 20 },
+      cRel:    { sheet: 15 },
+      insProv: { card: 27, sheet: 31 },
+      insId:   { card: 25, sheet: 31 },
+    };
+
+    function fitFlag(value, kind) {
+      const lim = FITS[kind];
+      if (!value || !lim) return '';
+      const where = [];
+      if (lim.card  && value.length > lim.card)  where.push('wallet card');
+      if (lim.sheet && value.length > lim.sheet) where.push('emergency profile sheet');
+      if (!where.length) return '';
+      return `This may be shortened on your ${where.join(' and ')}. Put the most important items first, or shorten it.`;
+    }
+
+    function row(label, value, flags) {
+      const v = value ? esc(value) : 'Not entered';
+      const f = (flags || []).filter(Boolean).map(t => `<div class="review-flag">${esc(t)}</div>`).join('');
+      return `<div class="review-row"><div class="review-label">${esc(label)}</div><div class="review-value${value ? '' : ' empty'}">${v}</div>${f}</div>`;
+    }
+
+    function section(title, card, body) {
+      return `<div class="review-section"><div class="review-section-head"><h3>${esc(title)}</h3><button type="button" class="review-edit" onclick="showForm(${card})">Edit</button></div>${body}</div>`;
+    }
+
+    function showReview() {
+      const errEl = document.getElementById('review-err');
+      errEl.style.display = 'none';
+      const p = buildProfile();
+      if (!p.fn && !p.ln) {
+        errEl.textContent   = 'Please enter at least a first or last name.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      const born = p.dob ? new Date(p.dob + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+      let html = section('Personal information', 0,
+        row('Name', [p.fn, p.ln].filter(Boolean).join(' '), [fitFlag(p.fn, 'name'), fitFlag(p.ln, 'name')]) +
+        row('Date of birth', born) +
+        row('Blood type', p.bt) +
+        row('Height', p.ht) +
+        row('Weight', p.wt));
+
+      let contacts = '';
+      if (!p.contacts.length) {
+        contacts = row('Emergency contact', '', ['No emergency contact entered. A helper will have no one to call.']);
+      }
+      p.contacts.slice(0, 2).forEach((c, i) => {
+        contacts += row(`Contact ${i + 1}`, [c.n, c.r && `(${c.r})`].filter(Boolean).join(' '), [fitFlag(c.n, 'cName'), fitFlag(c.r, 'cRel')]);
+        contacts += row(`Contact ${i + 1} phone`, c.p, [c.p ? fitFlag(c.p, 'cPhone') : 'No phone number for this contact.']);
+      });
+      html += section('Emergency contacts', 1, contacts);
+
+      const noMedical = !p.al && !p.med && !p.cond;
+      html += section('Medical information', 2,
+        (noMedical ? row('Medical', '', ['No allergies, medications, or conditions entered. If there are none, you can write “None.”']) : '') +
+        row('Allergies', p.al, [fitFlag(p.al, 'medical')]) +
+        row('Current medications', p.med, [fitFlag(p.med, 'medical')]) +
+        row('Medical conditions', p.cond, [fitFlag(p.cond, 'medical')]) +
+        row('Primary physician', p.doc) +
+        row('Additional notes', p.notes));
+
+      html += section('Health insurance', 3, p.ins
+        ? row('Provider', p.ins.prov, [fitFlag(p.ins.prov, 'insProv')]) +
+          row('Member / policy ID', p.ins.mid, [fitFlag(p.ins.mid, 'insId')]) +
+          row('Group number', p.ins.grp) +
+          row('Insurance phone', p.ins.ph)
+        : row('Insurance', ''));
+
+      document.getElementById('review-target').innerHTML = html;
+      document.getElementById('state-form').style.display   = 'none';
+      document.getElementById('state-review').style.display = 'block';
+      window.scrollTo(0, 0);
+      gtag('event', 'kit_form_review');
+    }
+
+    function showForm(card) {
+      document.getElementById('state-review').style.display = 'none';
+      document.getElementById('state-form').style.display   = 'block';
+      if (card === 3 && document.getElementById('insurance-fields').style.display === 'none') toggleInsurance();
+      document.querySelectorAll('#hid-form-target .hid-card')[card].scrollIntoView({ block: 'start' });
+    }
+
     async function submitForm() {
       const errEl  = document.getElementById('submit-err');
       const succEl = document.getElementById('submit-success');
@@ -175,13 +355,10 @@
       succEl.style.display = 'none';
 
       const profile = buildProfile();
-      if (!profile.fn && !profile.ln) {
-        errEl.textContent  = 'Please enter at least your name before submitting.';
-        errEl.style.display = 'block';
-        return;
-      }
+      const backBtn = document.getElementById('back-btn');
 
-      btn.disabled    = true;
+      btn.disabled     = true;
+      backBtn.disabled = true;
       btn.textContent = 'Sending…';
 
       const res = await fetch(`${API}/one-time-submit`, {
@@ -196,13 +373,17 @@
         errEl.textContent   = data.error || 'Something went wrong. Please try again.';
         errEl.style.display = 'block';
         btn.disabled        = false;
-        btn.textContent     = 'Send My PDFs →';
+        backBtn.disabled    = false;
+        btn.textContent     = 'Looks Right, Send My PDFs →';
         return;
       }
 
       window._formDirty    = false;
       succEl.style.display = 'block';
       btn.style.display    = 'none';
+      backBtn.style.display = 'none';
+      document.getElementById('review-final').style.display = 'none';
+      document.querySelectorAll('.review-edit').forEach(b => b.style.display = 'none');
       document.querySelector('.submit-note').style.display = 'none';
     }
 
