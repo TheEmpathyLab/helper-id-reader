@@ -449,3 +449,12 @@ alter table leads       enable row level security;
 -- {utm source_medium_campaign | ref_{host} | direct}--{page or note}
 -- ============================================================
 --   alter table one_time_orders add column source text;
+
+-- ============================================================
+-- one_time_orders.amount_paid — added 2026-12-09
+-- What the buyer actually paid, in cents (Stripe amount_total).
+-- 0 = free kit via a 100%-off promotion code. Orders before this
+-- column were all paid $5.
+-- ============================================================
+--   alter table one_time_orders add column amount_paid integer;
+--   update one_time_orders set amount_paid = 500 where amount_paid is null;

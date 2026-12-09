@@ -523,6 +523,7 @@
                 <th>Status</th>
                 <th>Membership Waitlist</th>
                 <th>Source</th>
+                <th>Paid</th>
                 <th>Purchased</th>
                 <th>Expires</th>
                 <th></th>
@@ -918,7 +919,7 @@
         document.getElementById('kit-orders-count').textContent = `${orders.length} total`;
         if (!orders.length) {
           document.getElementById('kit-orders-tbody').innerHTML =
-            '<tr><td colspan="7"><div class="empty-state">No kit sales yet.</div></td></tr>';
+            '<tr><td colspan="8"><div class="empty-state">No kit sales yet.</div></td></tr>';
           return;
         }
         document.getElementById('kit-orders-tbody').innerHTML = orders.map(o => {
@@ -928,6 +929,7 @@
             <td><span class="status-pill ${o.used ? 'pill-active' : 'pill-pending'}">${o.used ? 'Redeemed' : 'Pending'}</span></td>
             <td>${o.membership_interest ? 'Yes' : '—'}</td>
             <td style="font-family:monospace;font-size:0.78rem;">${escHtml(o.source || '—')}</td>
+            <td>${o.amount_paid == null ? '—' : o.amount_paid === 0 ? '<span class="status-pill pill-pending">Free</span>' : '$' + (o.amount_paid / 100).toFixed(2)}</td>
             <td style="color:var(--gray-mid);font-size:0.82rem;">${timeAgo(o.created_at)}</td>
             <td style="color:var(--gray-mid);font-size:0.82rem;">${expires}</td>
             <td>${o.used ? `<button class="action-btn muted" onclick="reopenKitForm('${o.id}', '${escHtml(o.email)}', this)">Reopen Form</button>` : ''}</td>
@@ -935,7 +937,7 @@
         }).join('');
       } catch {
         document.getElementById('kit-orders-tbody').innerHTML =
-          '<tr><td colspan="7"><div class="empty-state">Failed to load.</div></td></tr>';
+          '<tr><td colspan="8"><div class="empty-state">Failed to load.</div></td></tr>';
       }
     }
 
