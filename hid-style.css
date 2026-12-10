@@ -198,6 +198,18 @@ body {
   margin-bottom: var(--space-3);
 }
 
+.hid-footer-social {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.hid-footer-social a {
+  display: flex;
+  padding: 6px;
+}
+
 .hid-footer-logo-img {
   display: block;
   height: 24px;
