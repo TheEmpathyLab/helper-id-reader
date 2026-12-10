@@ -27,8 +27,6 @@ In an emergency, always call 911 first.
 
 ## Video: "What is Helper-ID?" (https://youtu.be/br4ZrUyhV-k)
 
-Replace `[link]` with Krys's and Kage's links before publishing.
-
 ```
 Most of us carry our lives in our heads: names, numbers, medical details. But in an emergency, memory isn't reliable. Helper-ID makes sure the right information and the right people are there when it matters most.
 
@@ -55,7 +53,7 @@ LEARN MORE
 ━━━━━━━━━━
 
 CREDITS
-Animation, sound & production: Krys [link] and Kage [link]
+Animation, sound & production: Krys (https://www.instagram.com/krysalex/) and Kage (https://www.instagram.com/kageparker/) of FliDP (https://www.instagram.com/flidp/)
 Story & voice: Shelton Davis, founder of Helper-ID
 
 Helper-ID is an Empathy Lab, Inc. venture.
