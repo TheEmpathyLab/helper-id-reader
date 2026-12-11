@@ -6,7 +6,7 @@ How Helper-ID shows up on Instagram, Facebook and LinkedIn. One person, up to 4 
 
 - **You write every reply yourself.** No copied templates and no automated likes, follows or DMs. Use the person's name and answer what they actually said.
 - **Replies matter more than posts.** A good comment thread does more than a new post. When time is short, skip the post, not the replies.
-- **One voice: yours.** Write as Shelton, in the first person: "I built this because…" Never "Helper-ID is excited to announce."
+- **One voice: yours.** On Instagram and Facebook you post and comment as the Helper-ID account, but you still write in the first person, as yourself: "I built this because…" Sign your first comment in a thread with "– Shelton" so people know a real person is there. Never "Helper-ID is excited to announce." On LinkedIn, use your personal profile.
 - **Four gives for every ask.** In every five posts, four are stories, tips or behind-the-scenes. One asks people to buy the $5 kit.
 - **Rough edges are fine.** A phone photo of your kitchen-table kit beats another polished graphic.
 - **Claude drafts, you decide.** Claude can draft captions and links the afternoon before. Rewrite anything that doesn't sound like you before posting.
@@ -24,7 +24,7 @@ How Helper-ID shows up on Instagram, Facebook and LinkedIn. One person, up to 4 
 | When | Time | What |
 |---|---|---|
 | Morning | 30 min | **Inbox sweep.** Reply to every comment and DM since last night, on all three platforms. |
-| Morning | 60 min | **Show up in other people's spaces.** Leave 15–20 real comments, at least one full sentence each, with no links: caregiver accounts, adult children of aging parents, preparedness, first responders, local Fayette pages and groups. This is how strangers find you. |
+| Morning | 60 min | **Show up in other people's spaces.** Leave 15–20 real comments, at least one full sentence each, with no links: caregiver accounts, adult children of aging parents, preparedness, first responders, and local pages and groups (Decatur and metro Atlanta first, plus Fayette and South Fulton). This is how strangers find you. |
 | Midday | 15 min | **Post.** Use the slots below. |
 | Right after | 45 min | **Stay with the post.** Reply to every comment in the first hour. The platforms show a post to more people when it gets early conversation. |
 | Afternoon | 30 min | **Prep tomorrow.** Pick the asset, ask Claude for a draft, rewrite it in your words, then schedule it or save it. |
@@ -47,11 +47,70 @@ Then plan next week's 3–4 posts. Paste the numbers to Claude if you want a sec
 | Facebook | 3 | 12–1pm or 7–8pm | Links in posts can be clicked. Groups (local, caregiver) matter more than the page. Join and help in groups; post about Helper-ID only where the rules allow. |
 | LinkedIn | 2 | Tue–Thu, 8–10am | Founder story, what you're learning, why it matters. Your personal profile, not a company page. |
 
+## Local reach
+
+Home base is Decatur, Georgia. Look for local conversations in this order:
+1. **Decatur and DeKalb:** city, neighborhood and parent groups, and Nextdoor.
+2. **Metro Atlanta:** caregiver, senior services and first-responder communities.
+3. **Fayette and South Fulton (Palmetto):** where the Fayette senior center work happened. Those contacts are warm, and the story belongs in pillar 1 or 3.
+
+## Where to find posts
+
+Use this list during the morning hour. Sort by **Recent**, not Top: people who posted recently are more likely to reply.
+
+### Instagram (search → Tags → Recent)
+
+| Group | Hashtags |
+|---|---|
+| Caregiving | `#caregiverlife` `#caregiversupport` `#agingparents` `#dementiacaregiver` `#alzheimerscaregiver` `#sandwichgeneration` `#eldercare` |
+| Preparedness | `#emergencypreparedness` `#familypreparedness` `#beprepared` |
+| Helpers | `#firstresponders` `#EMSlife` `#paramedic` `#lookforthehelpers` |
+| Health conditions | `#type1diabetes` `#epilepsyawareness` `#allergymom` `#heartpatient` |
+| Local | `#decaturga` `#dekalbcounty` `#atlanta` `#atlantaseniors` `#fayettecountyga` `#peachtreecity` |
+
+Also read the comment threads on posts by caregiver organizations, like the Alzheimer's Association and AARP Georgia. The people commenting there are often caregivers themselves.
+
+### Facebook
+
+- **Groups:** Decatur GA, Oakhurst, Kirkwood, DeKalb County community, Atlanta caregivers, Atlanta aging parents, Fayette County GA, Peachtree City. Read each group's rules. If Pages can't join, use your personal profile.
+- **Search bar → Posts → Recent:** "aging parents", "my mom fell", "emergency contact", "caregiver Atlanta".
+
+### LinkedIn
+
+- Search posts for "caregiver", "aging parents", "emergency preparedness", "EMS" and "home health", then filter to Posts → Latest.
+- People to engage: Atlanta home health and senior living owners, elder-care advisors, EMTs and paramedics, and other health and safety founders.
+
+### Nextdoor (Decatur)
+
+- Look for posts about a parent's fall, a lost wallet, a missing neighbor or a medical scare. Help first, and mention Helper-ID only if someone asks.
+
+### Reddit (help only; no links unless the subreddit allows them)
+
+- r/AgingParents, r/caregivers, r/dementia, r/Alzheimers, r/ems, r/Atlanta, r/Decatur.
+
+### What to look for
+
+A parent's fall, an ER visit, a wallet with no ID, a caregiver nobody could reach, or someone asking "what should I have ready?" These are the people Helper-ID is for.
+
+## Alerts
+
+No free tool alerts you to new posts under Instagram hashtags, so check those by hand each morning. These tools cover the rest:
+
+| Tool | What it watches | Setup |
+|---|---|---|
+| Facebook group notifications | New posts in groups you've joined | In each group: Notifications → All posts. Do this for your 2–3 best groups only. |
+| F5Bot (f5bot.com, free) | Reddit posts and comments that use your keywords | Keywords: "aging parents", "emergency contact", "medical ID", "caregiver" |
+| Google Alerts (free) | News and web pages | "caregiver" Atlanta, "senior" Decatur, "emergency contact card" |
+| Nextdoor | Your neighborhood feed | Turn on the daily digest email |
+| LinkedIn | Hashtags you follow | Follow #caregiving, #eldercare and #emergencypreparedness |
+
+Paid listening tools (Brand24, Mention, Awario) can watch Instagram hashtags. They aren't worth paying for until you know which hashtags bring replies. Revisit at the end of January.
+
 ## Content pillars
 
 1. **Being a helper.** Stories of strangers, neighbors and first responders helping. The Helpers sketch belongs here.
 2. **Practical preparedness.** One small thing to do this week: put an emergency contact on your lock screen, tape a list on the fridge, check your parents' medication list.
-3. **Building Helper-ID.** Behind the scenes, decisions, mistakes, the video with Krys and Kage, the "early 2027" membership promise.
+3. **Building Helper-ID.** Behind the scenes, decisions, mistakes, the Fayette senior center story, the video with Krys and Kage, the "early 2027" membership promise.
 4. **The product.** What a helper sees (Phone Help Screen sketch), the $5 kit, Founding Members. One post in five at most.
 
 **December hook:** families get together over the holidays. "Home for the holidays? Sit down with your parents for 15 minutes and fill out a kit together" is the kit ask for this month.
