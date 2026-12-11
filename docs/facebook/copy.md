@@ -26,7 +26,7 @@ Most of us carry our lives in our heads: names, numbers, medical details. But in
 Helper-ID makes sure the right information and the right people are there when it matters most. You choose what to share. Your information stays private and under your control.
 
 👉 Start with the $5 Emergency PDF Kit: a wallet card, a fridge sheet, and a phone-friendly copy of your emergency info. One time, no subscription.
-https://helper-id.com/?utm_source=facebook&utm_medium=social&utm_campaign=explainer-video
+https://helper-id.com/?utm_source=facebook&utm_medium=social&utm_campaign=explainer-video&utm_content=fb-2026-12-10-video
 
 Animation & sound: Krys and Kage of FliDP
 Story & voice: Shelton Davis, founder
