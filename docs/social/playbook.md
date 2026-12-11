@@ -84,7 +84,10 @@ Also read the comment threads on posts by caregiver organizations, like the Alzh
 
 - Look for posts about a parent's fall, a lost wallet, a missing neighbor or a medical scare. Help first, and mention Helper-ID only if someone asks.
 
-### Reddit (help only; no links unless the subreddit allows them)
+### Reddit (new channel; help only, no links unless the subreddit allows them)
+
+You're not on Reddit yet. Make an account, then read for a week before commenting: each subreddit has its own rules, and people there are quick to call out brands.
+
 
 - r/AgingParents, r/caregivers, r/dementia, r/Alzheimers, r/ems, r/Atlanta, r/Decatur.
 
@@ -103,6 +106,14 @@ No free tool alerts you to new posts under Instagram hashtags, so check those by
 | Google Alerts (free) | News and web pages | "caregiver" Atlanta, "senior" Decatur, "emergency contact card" |
 | Nextdoor | Your neighborhood feed | Turn on the daily digest email |
 | LinkedIn | Hashtags you follow | Follow #caregiving, #eldercare and #emergencypreparedness |
+
+### Setup checklist
+
+- [ ] **Facebook groups:** join 2–3 Decatur and caregiver groups, then set each to Notifications → All posts
+- [ ] **Google Alerts:** create alerts for "caregiver" Atlanta, "senior" Decatur and "emergency contact card" (google.com/alerts)
+- [ ] **Nextdoor:** join your Decatur neighborhood and turn on the daily digest email
+- [ ] **LinkedIn:** follow #caregiving, #eldercare and #emergencypreparedness
+- [ ] **F5Bot (Reddit):** sign up at f5bot.com with "aging parents", "emergency contact", "medical ID" and "caregiver". You can read the alerts now; replying needs a Reddit account.
 
 Paid listening tools (Brand24, Mention, Awario) can watch Instagram hashtags. They aren't worth paying for until you know which hashtags bring replies. Revisit at the end of January.
 
