@@ -119,12 +119,16 @@ Paid listening tools (Brand24, Mention, Awario) can watch Instagram hashtags. Th
 
 ## Content pillars
 
+**Origin story:** six years ago, Mom was taken to the hospital in Joshua Tree, where she lived alone. She had refused to make a will. She went into hospice two days after you arrived and passed on the third day. With no plan and no documents, you found out only days later, going through her things, that she had pre-paid for her cremation. Her friends Lisa and Mike helped you through it. This is the gap Helper-ID closes: between the decisions we make and the ones we leave unmade, and who carries that weight. Use it in pillars 1 and 3, and as context in aging-parents groups. Tell it in your own words each time. Don't paste the whole post into comments.
+
 1. **Being a helper.** Stories of strangers, neighbors and first responders helping. The Helpers sketch belongs here.
 2. **Practical preparedness.** One small thing to do this week: put an emergency contact on your lock screen, tape a list on the fridge, check your parents' medication list.
 3. **Building Helper-ID.** Behind the scenes, decisions, mistakes, the Fayette senior center story, the video with Krys and Kage, the "early 2027" membership promise.
 4. **The product.** What a helper sees (Phone Help Screen sketch), the $5 kit, Founding Members. One post in five at most.
 
 **December hook:** families get together over the holidays. "Home for the holidays? Sit down with your parents for 15 minutes and fill out a kit together" is the kit ask for this month.
+
+**The family story (how to buy a kit for a parent):** you buy the kit and call Mom, or sit with her, and fill it out together on your laptop. The PDFs come to your inbox. Forward that email to Mom, Dad, your sister, your cousin: everyone who'd get the call. That builds a circle of helpers around her, for her. Nothing new to buy or set up. It's the same $5 kit.
 
 ## Tracking
 
@@ -148,6 +152,21 @@ Log one line per post in `docs/social/log.md`: date, platform, what it was, its 
 | Helpers sketch | `design/images/HID-Helpers@2x.png` | Pillar 1: being a helper |
 | Phone Help Screen sketch | `design/images/HID-PhoneHelpScreen@2x.png` | Pillar 4: "This is what a helper sees" |
 
+## Links to share
+
+Swap `{platform}`, `{date}` and `{name}` before pasting (see Tracking). Links in comments: only where the group or subreddit allows them.
+
+| Link | When to use it | URL |
+|---|---|---|
+| Origin story post (Mom, Joshua Tree) | Someone asks why you built Helper-ID, or someone in an aging-parents group describes the same gap: a parent living alone, no plan, no documents | https://www.facebook.com/share/p/1E1cLc63wM/ |
+| Why I'm building Helper-ID (Helper Notes) | The same question, but you want them on the site | `https://helper-id.com/helper-notes-why-im-building-helper-id.html?utm_source={platform}&utm_medium=social&utm_campaign=origin-story&utm_content={platform}-{date}-{name}` |
+| Explainer video | "How does it work?" | https://youtu.be/br4ZrUyhV-k |
+| Home page ($5 kit) | Kit asks | `https://helper-id.com/?utm_source={platform}&utm_medium=social&utm_campaign=holiday-kit&utm_content={platform}-{date}-{name}` |
+| Products | "What does it cost?" | `https://helper-id.com/products.html?utm_source={platform}&utm_medium=social&utm_campaign=holiday-kit&utm_content={platform}-{date}-{name}` |
+| FAQ | Questions about how it works | `https://helper-id.com/faq.html?utm_source={platform}&utm_medium=social&utm_campaign=faq&utm_content={platform}-{date}-{name}` |
+| Trust and privacy | "Who sees my information?" | `https://helper-id.com/trust.html?utm_source={platform}&utm_medium=social&utm_campaign=trust&utm_content={platform}-{date}-{name}` |
+| Helper-ID on Facebook | Pointing people to the Page | https://www.facebook.com/profile.php?id=61591272222437 |
+
 ## First two weeks (Dec 10–23)
 
 | Day | Instagram | Facebook | LinkedIn |
@@ -157,14 +176,14 @@ Log one line per post in `docs/social/log.md`: date, platform, what it was, its 
 | Sat 12/12 | Phone Help Screen: "This is what a helper sees" | Same | — |
 | Sun 12/13 | Story: reshare the best comment so far | — | — |
 | Mon 12/14 | Helpers sketch: a short story about someone who helped (yours, or ask followers) | Same, ending with a question | — |
-| Tue 12/15 | — | Join 2–3 local and caregiver groups; help only, no posts | Why the first 100 households become Founding Members |
+| Tue 12/15 | — | Join 2–3 local and caregiver groups; help only, no posts | Origin story: Mom, Joshua Tree |
 | Wed 12/16 | Information Overload: one 5-minute thing to do this week | Same | — |
-| Thu 12/17 | Story: behind the scenes, filling out your own kit | Home for the holidays: fill out a kit with your parents ($5 kit, link) | Lessons from making the video with FliDP |
+| Thu 12/17 | Story: behind the scenes, filling out your own kit | Home for the holidays: fill out a kit with your parents ($5 kit, link) | Why the first 100 households become Founding Members |
 | Fri 12/18 | Home for the holidays (kit ask, "link in bio") | — | — (weekly review) |
 | Sat 12/19 | Feeling Content: peace of mind | Same | — |
 | Mon 12/21 | Clip from the video, if Krys and Kage have a vertical cut | Helper story from the comments (with permission) | — |
 | Tue 12/22 | Story: poll ("Do your parents' neighbors know who to call?") | — | Year-end note: what I learned launching Helper-ID |
-| Wed 12/23 | Holiday kit reminder (last kit ask before Christmas) | Same | — |
+| Wed 12/23 | Holiday kit reminder (last kit ask before Christmas) | Same | Lessons from making the video with FliDP |
 
 Captions for each post get drafted the afternoon before.
 

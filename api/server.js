@@ -3096,6 +3096,11 @@ app.post('/one-time-submit', async (req, res) => {
               <strong>Tip:</strong> Store a physical copy somewhere accessible — a wallet, fridge, or go-bag.
               An inbox is the last place a first responder would look.
             </div>
+            <p style="color:#666;margin-bottom:16px;line-height:1.7;">
+              <strong style="color:#1A1A1A;">Share it with your helpers.</strong> Forward this email to the people
+              who'd get the call: family, a neighbor, a close friend. If you filled this out for a parent,
+              send it to them and to everyone around them.
+            </p>
           </div>
           <div style="background:#1A1A1A;padding:16px 24px;text-align:center;">
             <p style="color:#999;font-size:0.75rem;margin:0;">
